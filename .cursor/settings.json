@@ -1,0 +1,16 @@
+{
+  "plugins": {
+    "deploy-on-aws": {
+      "enabled": true
+    },
+    "vercel": {
+      "enabled": true
+    },
+    "render": {
+      "enabled": true
+    },
+    "aws-amplify": {
+      "enabled": true
+    }
+  }
+}

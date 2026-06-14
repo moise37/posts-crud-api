@@ -1,0 +1,16 @@
+# Render Blueprint. Commit this file and create a new Blueprint in the Render
+# dashboard (or run `render blueprint launch`) to deploy.
+services:
+  - type: web
+    name: posts-crud-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT automatically; the app reads it.
+      - key: API_TOKEN
+        sync: false # Set this secret in the Render dashboard.

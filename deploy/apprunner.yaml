@@ -1,0 +1,20 @@
+# AWS App Runner config (used when App Runner builds from source).
+# For image-based deploys (recommended here), you push to ECR and skip build —
+# see README "Deploy to AWS". This file documents the runtime contract.
+version: 1.0
+runtime: nodejs20
+build:
+  commands:
+    build:
+      - npm ci
+      - npm run build
+run:
+  runtime-version: 20
+  command: node dist/index.js
+  network:
+    port: 8080
+  env:
+    - name: NODE_ENV
+      value: production
+  # API_TOKEN must be configured as a secret/runtime env var in the App Runner
+  # service settings (do not commit it here).
