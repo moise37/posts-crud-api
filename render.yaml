@@ -6,8 +6,10 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
+    region: oregon
     healthCheckPath: /health
-    autoDeploy: true
+    # `autoDeployTrigger: commit` replaces the deprecated `autoDeploy: true`.
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_ENV
         value: production

@@ -1,0 +1,17 @@
+# Firebase App Hosting runtime config.
+# App Hosting builds with `npm run build` and starts with `npm start`
+# (the app listens on $PORT, which App Hosting injects).
+runConfig:
+  minInstances: 0
+  maxInstances: 1
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NODE_ENV
+    value: production
+  # Store the write token in Cloud Secret Manager, then grant App Hosting access:
+  #   firebase apphosting:secrets:set API_TOKEN
+  - variable: API_TOKEN
+    secret: API_TOKEN
