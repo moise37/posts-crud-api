@@ -1,4 +1,10 @@
 {
-  "version": 2,
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
+  "experimentalServices": {
+    "posts-crud-api": {
+      "type": "web",
+      "framework": "express",
+      "entrypoint": "src/vercel.ts",
+      "routePrefix": "/"
+    }
+  }
 }
